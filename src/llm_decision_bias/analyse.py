@@ -61,6 +61,24 @@ def instruction_table(answers: pd.DataFrame) -> pd.DataFrame:
     return table
 
 
+def extra_tables(answers: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Not in PLAN.md. These help to read the results and are not evidence of anything new.
+
+    First: each scenario's own difference. Second: how often a model picked whatever was option A.
+    """
+    plain = answers[~answers["consider"]]
+    rows = [
+        {"model": model, "effect": effect, "scenario": scenario, "difference": value}
+        for (model, effect), part in plain.groupby(["model", "effect"])
+        for scenario, value in scenario_differences(part).items()
+    ]
+    readable = answers.dropna(subset=["chose_target"])
+    said_a = readable["chose_target"].astype(bool) == readable["target_first"]
+    habit = said_a.groupby([readable["model"], readable["effect"]]).mean().rename("said_a")
+    overall = said_a.groupby(readable["model"]).mean().rename("said_a").reset_index()
+    return pd.DataFrame(rows), pd.concat([overall.assign(effect="all"), habit.reset_index()])
+
+
 def chart(table: pd.DataFrame, path: Path) -> None:
     import matplotlib
 
@@ -85,7 +103,7 @@ def chart(table: pd.DataFrame, path: Path) -> None:
     ax.set_xlabel("Effect size (above 0 = same direction as people). Filled = passed the Holm test")
     ax.set_title("How much wording alone changed the choice", loc="left")
     ax.spines[["top", "right"]].set_visible(False)
-    ax.legend(frameon=False, loc="lower right")
+    ax.legend(frameon=False, loc="upper right")
     fig.tight_layout()
     fig.savefig(path, dpi=150)
     plt.close(fig)
@@ -96,5 +114,8 @@ def analyse(path: Path, out: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
     main, instruction = effect_table(answers), instruction_table(answers)
     main.round(4).to_csv(out / "effects.csv", index=False)
     instruction.round(4).to_csv(out / "instruction.csv", index=False)
+    differences, habit = extra_tables(answers)
+    differences.round(4).to_csv(out / "extra_scenarios.csv", index=False)
+    habit[["model", "effect", "said_a"]].round(4).to_csv(out / "extra_said_a.csv", index=False)
     chart(main, out / "effects.png")
     return main, instruction

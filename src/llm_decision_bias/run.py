@@ -2,6 +2,7 @@
 
 import json
 from collections.abc import Callable
+from functools import lru_cache
 from pathlib import Path
 
 import httpx
@@ -16,16 +17,21 @@ ANSWERS = Path("results/answers.jsonl")
 Ask = Callable[[str, str, int], str]  # model, prompt, seed -> reply
 
 
+@lru_cache
+def client() -> httpx.Client:
+    """One shared connection. Opening a new one for each question took longer than the answer."""
+    return httpx.Client(timeout=300)
+
+
 def ask_ollama(model: str, text: str, seed: int) -> str:
-    response = httpx.post(
-        "http://localhost:11434/api/chat",
+    response = client().post(
+        "http://127.0.0.1:11434/api/chat",
         json={
             "model": model,
             "messages": [{"role": "user", "content": text}],
             "stream": False,
             "options": {"temperature": 0.7, "seed": seed, "num_predict": 12, "num_ctx": 1024},
         },
-        timeout=300,
     )
     response.raise_for_status()
     return response.json()["message"]["content"]

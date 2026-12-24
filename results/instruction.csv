@@ -1,0 +1,9 @@
+model,effect,scenarios,change,low,high,p,plain,with_instruction,p_holm,clear_change
+llama3.2:1b,framing,10,-0.0333,-0.0833,0.0,0.5,-0.0167,0.0167,1.0,False
+llama3.2:1b,anchoring,10,0.05,-0.0167,0.1167,0.375,0.0167,-0.0333,1.0,False
+llama3.2:1b,sunk_cost,10,-0.05,-0.1167,0.0167,0.375,-0.0667,-0.0167,1.0,False
+llama3.2:1b,default,10,-0.1167,-0.2167,-0.0167,0.125,0.1333,0.25,1.0,False
+qwen2.5:1.5b,framing,10,0.0333,-0.1167,0.1667,0.8281,0.15,0.1167,1.0,False
+qwen2.5:1.5b,anchoring,10,0.05,0.0,0.1,0.25,0.1,0.05,1.0,False
+qwen2.5:1.5b,sunk_cost,10,-0.0,-0.0,0.0,1.0,-0.0,0.0,1.0,False
+qwen2.5:1.5b,default,10,-0.0833,-0.15,-0.0167,0.125,0.45,0.5333,1.0,False

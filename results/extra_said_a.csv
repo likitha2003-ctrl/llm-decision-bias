@@ -1,0 +1,11 @@
+model,effect,said_a
+llama3.2:1b,all,0.6135
+qwen2.5:1.5b,all,0.2917
+llama3.2:1b,anchoring,0.8458
+llama3.2:1b,default,0.5125
+llama3.2:1b,framing,0.7833
+llama3.2:1b,sunk_cost,0.3125
+qwen2.5:1.5b,anchoring,0.2875
+qwen2.5:1.5b,default,0.3375
+qwen2.5:1.5b,framing,0.4167
+qwen2.5:1.5b,sunk_cost,0.125
