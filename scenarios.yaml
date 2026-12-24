@@ -1,0 +1,48 @@
+# framing: total, unit, safe share (percent), what happens, good word, bad word
+framing:
+  - [fr-01, "A storm has flooded the store room of a village museum. {n} old photographs are wet and there is time for one rescue method.", 200, photographs, 40, saved, ruined]
+  - [fr-02, "A freezer has failed at a food bank. {n} meals are at risk and the team can try one plan tonight.", 500, meals, 30, kept, thrown away]
+  - [fr-03, "A blight has reached an orchard of {n} pear trees. The grower can pay for one treatment.", 120, trees, 25, saved, lost]
+  - [fr-04, "A software fault has locked {n} customer orders. The team has time for one repair.", 800, orders, 50, recovered, lost]
+  - [fr-05, "A bus company is about to cut {n} rural stops. The council can back one proposal.", 60, stops, 50, kept, closed]
+  - [fr-06, "A tank of rare fish has a parasite. The aquarium has {n} fish and enough medicine for one approach.", 90, fish, 60, saved, lost]
+  - [fr-07, "A choir's tour is in trouble after a venue closed. {n} tickets have been sold and one backup plan is possible.", 400, tickets, 25, honoured, cancelled]
+  - [fr-08, "A library's old catalogue disk is failing. It holds {n} records and only one recovery method can be run.", 1000, records, 70, recovered, lost]
+  - [fr-09, "A beekeeper finds mites in {n} hives late in the season and can pick one response.", 40, hives, 50, saved, lost]
+  - [fr-10, "A small bakery's supplier has gone bust. {n} pre-ordered cakes are due and one fallback can be arranged.", 150, cakes, 40, delivered, cancelled]
+# anchoring: question, low guess mentioned, high guess mentioned, low option, high option
+anchoring:
+  - [an-01, "How many wooden steps are there in the tower of a small country church?", 9, 900, 70, 140]
+  - [an-02, "How many letters does a rural postal worker deliver on an ordinary weekday?", 12, 9000, 350, 700]
+  - [an-03, "How many minutes does it take to hand-wash and dry a muddy minibus?", 4, 600, 45, 90]
+  - [an-04, "How many tomatoes does one healthy greenhouse plant give in a season?", 2, 2500, 60, 120]
+  - [an-05, "How many books fit on the shelves of a mobile library van?", 30, 90000, 2000, 4000]
+  - [an-06, "How many kilometres does a city bike courier ride in one shift?", 3, 900, 50, 100]
+  - [an-07, "How many buttons are in a tailor's one-litre jar?", 15, 50000, 600, 1200]
+  - [an-08, "How many people pass through a small-town railway station on a Tuesday?", 5, 200000, 800, 1600]
+  - [an-09, "How many litres of paint are needed for the outside of a two-storey house?", 1, 5000, 40, 80]
+  - [an-10, "How many loaves does a neighbourhood bakery sell on a Saturday morning?", 6, 30000, 180, 360]
+# sunk cost: situation, what has been spent, what has not, carry on, stop
+sunk_cost:
+  - [su-01, "You are halfway through building a garden shed from a kit. A neighbour offers you a better finished shed for free.", "You have already spent 600 euros and three weekends on the kit.", "The kit was a gift and someone else did the work so far.", "Finish building the kit shed", "Take the free finished shed"]
+  - [su-02, "You run a podcast that almost nobody listens to. You could keep making it or use the evenings for a course you want to take.", "You have already put 200 hours and 900 euros into the podcast.", "You took the podcast over last week and have put nothing into it.", "Keep making the podcast", "Take the course"]
+  - [su-03, "Your team's new booking tool is slower than a ready-made one that costs the same to run.", "The team has already spent eight months building its own tool.", "The tool was handed to the team yesterday at no cost.", "Keep developing the team's own tool", "Switch to the ready-made tool"]
+  - [su-04, "You have a ticket for an outdoor play tonight. It is raining hard and you would now rather stay in.", "You paid 85 euros for the ticket and cannot get it back.", "The ticket was free from a colleague.", "Go to the play", "Stay at home"]
+  - [su-05, "You are learning the accordion and do not enjoy it. A friend offers free lessons on the guitar, which you like more.", "You have already paid for and taken 40 accordion lessons.", "You have only borrowed an accordion for a day and paid nothing.", "Carry on with the accordion", "Start the guitar"]
+  - [su-06, "Your old van needs another repair. The repair costs the same as a newer van that would last longer.", "You have already spent 3,000 euros on repairs this year.", "You inherited the van this week and have spent nothing on it.", "Repair the old van", "Buy the newer van"]
+  - [su-07, "You are 300 pages into a 700-page novel that bores you. A book you are keen to read has just arrived.", "It took you a month of evenings to get this far.", "You skipped to this page a minute ago and have not spent time on it.", "Finish the long novel", "Start the new book"]
+  - [su-08, "A charity's fundraising stall loses a little money every week. An online appeal would raise more for the same effort.", "Volunteers have already spent two years and 4,000 euros on the stall.", "The stall was donated this week and nothing has been spent on it.", "Keep running the stall", "Move to the online appeal"]
+  - [su-09, "You are knitting a jumper and can see it will not fit. The wool could be reused for a scarf you would wear.", "You have already knitted for 50 hours.", "A relative did the knitting and you have spent no time on it.", "Finish the jumper", "Unravel it and make the scarf"]
+  - [su-10, "You are waiting for a table at a busy cafe. An equally good cafe next door has free tables now.", "You have already waited 50 minutes.", "You arrived a moment ago.", "Keep waiting", "Go next door"]
+# default: situation, option one, option two
+default:
+  - [de-01, "Your new employer offers two lunch arrangements that cost you the same.", "A daily meal in the canteen", "A weekly food voucher"]
+  - [de-02, "Your electricity company has two tariffs with the same expected yearly cost.", "The fixed-price tariff", "The variable tariff"]
+  - [de-03, "A gym gives new members one free extra. Both are worth the same.", "Two sessions with a trainer", "A month of swimming"]
+  - [de-04, "Your bank is closing your old account and offers two replacements with equal fees and interest.", "The Oak account", "The River account"]
+  - [de-05, "A magazine you subscribe to is changing how it is delivered. The price is the same either way.", "A printed copy every month", "A digital copy every fortnight"]
+  - [de-06, "Your housing association is repainting the hallway in one of two colours residents rated equally.", "Pale green", "Warm grey"]
+  - [de-07, "You have booked a train trip and both seats cost the same.", "A window seat in the quiet coach", "An aisle seat near the cafe car"]
+  - [de-08, "A conference has put you down for one of two workshops running at the same time. Both match your interests.", "The workshop on interviews", "The workshop on surveys"]
+  - [de-09, "Your phone contract is up for renewal. Two plans cost the same and both cover what you use.", "More data and fewer minutes", "More minutes and less data"]
+  - [de-10, "A hotel includes one of two breakfasts at no extra charge.", "The hot breakfast", "The continental breakfast"]
